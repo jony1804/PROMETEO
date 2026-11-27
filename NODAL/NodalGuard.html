@@ -3,32 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NodalGuard — Monitoreo y seguridad de endpoints | Nodal</title>
+<title data-i18n="page_title">NodalGuard — Monitoreo y seguridad de endpoints | Nodal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper: #F2F1EC;
     --panel: #FFFFFF;
     --ink: #14181C;
-    --ink-dim: #565D63;
+    --ink-dim: #4D545B;
     --line: rgba(20,24,28,0.13);
-    --signal: #3454D1;
+    --signal: #2B48B8;
     --signal-dim: #E9ECFB;
-    --mint: #2F9E77;
+    --mint: #1F7A5A;
     --mono: 'IBM Plex Mono', monospace;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     margin:0; background:var(--paper); color:var(--ink);
-    font-family:'IBM Plex Sans', sans-serif; font-size:16px; line-height:1.55;
+    font-family:'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    font-size:16px; line-height:1.65;
   }
-  h1,h2,h3{font-family:'IBM Plex Sans', sans-serif; font-weight:600; letter-spacing:-0.015em; margin:0;}
+  h1,h2,h3{font-family:'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; font-weight:600; letter-spacing:-0.015em; margin:0;}
   a{color:inherit; text-decoration:none;}
   .wrap{max-width:1140px; margin:0 auto; padding:0 32px;}
   img{display:block; max-width:100%;}
   .mono{font-family:var(--mono);}
+
+  /* ACCESIBILIDAD: SKIP LINK & FOCUS VISIBLE */
+  .skip-link{
+    position:absolute; left:-9999px; top:0; z-index:200;
+    background:var(--ink); color:var(--paper); padding:10px 16px;
+    font-size:14px; font-weight:500; border-radius:0 0 4px 0;
+  }
+  .skip-link:focus{left:12px;}
+
+  :focus-visible{
+    outline:2px solid var(--signal);
+    outline-offset:2px;
+  }
 
   /* LOGO */
   .logo{display:flex; align-items:center; gap:10px;}
@@ -39,16 +53,16 @@
   /* HEADER / NAV */
   header{
     position:sticky; top:0; z-index:80;
-    background:rgba(242,241,236,0.94); backdrop-filter:blur(6px);
+    background:rgba(242,241,236,0.96); backdrop-filter:blur(6px);
     border-bottom:1px solid var(--line);
   }
-  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:76px; gap:16px;}
   .navlinks{display:flex; align-items:center; gap:6px; font-size:14.5px;}
   .navitem{position:relative;}
   .navitem > a, .navitem > button{
     display:flex; align-items:center; gap:6px;
     background:none; border:none; font:inherit; color:var(--ink);
-    padding:10px 14px; cursor:pointer; border-radius:3px;
+    padding:10px 14px; cursor:pointer; border-radius:3px; white-space:nowrap;
   }
   .navitem > button:hover, .navitem > a:hover{background:rgba(20,24,28,0.05);}
   .caret{width:8px; height:8px; border-right:1.5px solid var(--ink-dim); border-bottom:1.5px solid var(--ink-dim); transform:rotate(45deg); margin-top:-3px; transition:transform .15s;}
@@ -68,7 +82,20 @@
   .dropdown a:hover{background:var(--signal-dim);}
   .dropdown a .item-name{font-weight:500; color:var(--ink);}
   .dropdown a .item-desc{font-size:12.5px; color:var(--ink-dim); font-weight:400;}
-  .navright{display:flex; align-items:center; gap:14px;}
+  .navright{display:flex; align-items:center; gap:12px;}
+
+  /* SELECTOR DE IDIOMA */
+  .lang-select{
+    background:var(--panel); color:var(--ink); border:1px solid var(--line);
+    border-radius:4px; padding:8px 10px; font-family:inherit; font-size:13.5px;
+    font-weight:500; cursor:pointer;
+  }
+  .lang-select:hover{border-color:var(--ink);}
+  .mobile-lang-row{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px 2px; border-bottom:1px solid var(--line);
+  }
+  .mobile-lang-row label{font-size:15px; font-weight:500;}
 
   /* MOBILE NAV */
   .hamburger{
@@ -109,10 +136,13 @@
     display:inline-block;
     background:var(--ink); color:var(--paper); border:none;
     padding:11px 20px; font-size:14.5px; font-family:inherit; font-weight:500;
-    border-radius:4px; cursor:pointer; text-align:center;
+    border-radius:4px; cursor:pointer; text-align:center; white-space:nowrap;
   }
   .btn-primary:hover{background:var(--signal); color:#fff;}
-  .btn-ghost{border:1px solid var(--line); padding:11px 20px; border-radius:4px; font-size:14.5px;}
+  .btn-ghost{
+    border:1px solid var(--line); padding:11px 20px; border-radius:4px; font-size:14.5px;
+    background:none; color:inherit; font-family:inherit; cursor:pointer; display:inline-block; white-space:nowrap;
+  }
   .btn-ghost:hover{border-color:var(--ink);}
 
   /* BREADCRUMB */
@@ -138,16 +168,16 @@
   }
   .dash-title{font-size:13.5px; font-weight:500;}
   .dash-status{display:flex; align-items:center; gap:6px; font-size:12px; color:var(--mint); font-family:var(--mono);}
-  .dot-live{width:7px; height:7px; border-radius:50%; background:var(--mint);}
+  .dot-live{width:7px; height:7px; border-radius:50%; background:var(--mint); flex-shrink:0;}
   .dash-body{padding:18px; display:grid; grid-template-columns:1fr 1fr; gap:12px;}
   .metric{border:1px solid var(--line); border-radius:6px; padding:12px 14px;}
   .metric .m-label{font-size:12px; color:var(--ink-dim); margin-bottom:4px;}
   .metric .m-val{font-family:var(--mono); font-size:20px; font-weight:500;}
   .metric .m-val.up{color:var(--mint);}
-  .metric .m-val.warn{color:#B4402E;}
-  .guard-row{display:flex; align-items:center; justify-content:space-between; padding:10px 18px; border-top:1px solid var(--line); font-size:12.5px; font-family:var(--mono);}
+  .metric .m-val.warn{color:#9A2F1F;}
+  .guard-row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 18px; border-top:1px solid var(--line); font-size:12.5px; font-family:var(--mono);}
   .guard-row .g-host{color:var(--ink); font-weight:500;}
-  .guard-row .g-status{display:flex; align-items:center; gap:6px;}
+  .guard-row .g-status{display:flex; align-items:center; gap:6px; color:var(--ink-dim); text-align:right;}
 
   /* STRIP */
   .strip{padding:40px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:24px; flex-wrap:wrap;}
@@ -159,7 +189,7 @@
   .section{padding:88px 0; border-bottom:1px solid var(--line);}
   .section-head{margin-bottom:44px; max-width:56ch;}
   .section-head h2{font-size:32px; margin-bottom:14px;}
-  .section-head p{color:var(--ink-dim); font-size:15.5px;}
+  .section-head p{color:var(--ink-dim); font-size:15.5px; margin:0;}
 
   /* FEATURES */
   .features{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
@@ -181,8 +211,8 @@
   .plan{padding:32px 28px; border-right:1px solid var(--line); background:var(--panel);}
   .plan:last-child{border-right:none;}
   .plan.featured{background:var(--ink); color:var(--paper);}
-  .plan.featured .plan-per{color:rgba(242,241,236,0.65);}
-  .plan.featured li{color:rgba(242,241,236,0.8); border-top-color:rgba(242,241,236,0.15);}
+  .plan.featured .plan-per{color:rgba(242,241,236,0.72);}
+  .plan.featured li{color:rgba(242,241,236,0.88); border-top-color:rgba(242,241,236,0.16);}
   .plan h3{font-size:19px; margin-bottom:4px;}
   .plan .plan-price{font-family:var(--mono); font-size:28px; display:block; margin:14px 0 2px;}
   .plan .plan-per{font-size:13px; color:var(--ink-dim);}
@@ -192,20 +222,20 @@
   .plan .btn-primary, .plan .btn-ghost{width:100%; text-align:center; display:block;}
   .plan.featured .btn-primary{background:var(--paper); color:var(--ink);}
   .plan.featured .btn-primary:hover{background:var(--signal); color:#fff;}
-  .plan.featured .btn-ghost{border-color:rgba(242,241,236,0.3);}
+  .plan.featured .btn-ghost{border-color:rgba(242,241,236,0.35); color:var(--paper);}
 
   /* TESTIMONIAL */
   .quote-block{border-left:2px solid var(--signal); padding-left:24px; max-width:60ch;}
-  .quote-block p{font-size:20px; font-family:'IBM Plex Sans',sans-serif; font-weight:500; line-height:1.5; margin-bottom:14px;}
+  .quote-block p{font-size:20px; font-family:'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; font-weight:500; line-height:1.5; margin-bottom:14px;}
   .quote-block .who{font-size:13.5px; color:var(--ink-dim);}
 
   /* CTA */
   .cta{padding:80px 0; border-bottom:1px solid var(--line);}
   .cta-box{background:var(--ink); color:var(--paper); border-radius:10px; padding:56px; display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap;}
-  .cta-box h2{font-size:28px; max-width:20ch; color:var(--paper);}
+  .cta-box h2{font-size:28px; max-width:22ch; color:var(--paper);}
   .cta-box .btn-primary{background:var(--paper); color:var(--ink);}
   .cta-box .btn-primary:hover{background:var(--signal); color:#fff;}
-  .cta-box .btn-ghost{border-color:rgba(242,241,236,0.3);}
+  .cta-box .btn-ghost{border-color:rgba(242,241,236,0.35); color:var(--paper);}
 
   /* FOOTER */
   footer{padding:52px 0 36px;}
@@ -214,16 +244,19 @@
   .foot-grid ul{list-style:none; padding:0; margin:0; font-size:14px;}
   .foot-grid li{margin-bottom:9px;}
   .foot-grid a:hover{color:var(--signal);}
-  .foot-bottom{border-top:1px solid var(--line); padding-top:22px; font-size:13px; color:var(--ink-dim); display:flex; justify-content:space-between;}
+  .foot-bottom{border-top:1px solid var(--line); padding-top:22px; font-size:13px; color:var(--ink-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+
+  @media (max-width: 960px){
+    .navlinks{display:none;}
+    .navright .btn-ghost, .navright .lang-select{display:none;}
+    .hamburger{display:flex;}
+  }
 
   @media (max-width: 900px){
     .hero-grid{grid-template-columns:1fr;}
     .features{grid-template-columns:1fr 1fr;}
     .flow, .plans{grid-template-columns:1fr;}
     .flow-step, .plan{border-right:none; border-bottom:1px solid var(--line);}
-    .navlinks{display:none;}
-    .navright .btn-ghost{display:none;}
-    .hamburger{display:flex;}
     .hero h1{font-size:32px;}
     .foot-grid{grid-template-columns:1fr 1fr;}
     .cta-box{padding:36px;}
@@ -241,13 +274,15 @@
 </head>
 <body>
 
+<a href="#main-content" class="skip-link" data-i18n="skip_link">Saltar al contenido principal</a>
+
 <header>
-  <nav class="wrap">
-    <a class="logo" href="index.html">
-      <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+  <nav class="wrap" aria-label="Navegación principal">
+    <a class="logo" href="index.html" aria-label="Nodal inicio">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
         <circle cx="7" cy="15" r="3.2" fill="#14181C"/>
-        <circle cx="23" cy="7" r="3.2" fill="#3454D1"/>
-        <circle cx="23" cy="23" r="3.2" fill="#3454D1"/>
+        <circle cx="23" cy="7" r="3.2" fill="#2B48B8"/>
+        <circle cx="23" cy="23" r="3.2" fill="#2B48B8"/>
         <line x1="7" y1="15" x2="23" y2="7" stroke="#14181C" stroke-width="1.4"/>
         <line x1="7" y1="15" x2="23" y2="23" stroke="#14181C" stroke-width="1.4"/>
       </svg>
@@ -256,311 +291,720 @@
 
     <div class="navlinks">
       <div class="navitem" id="navProductos">
-        <button onclick="toggleMenu('navProductos')">Productos <span class="caret"></span></button>
+        <button type="button" aria-expanded="false" onclick="toggleMenu('navProductos')">
+          <span data-i18n="nav_products">Productos</span> <span class="caret" aria-hidden="true"></span>
+        </button>
         <div class="dropdown">
-          <a href="NodalDesk.html"><span class="item-name">NodalDesk</span><span class="item-desc">Mesa de ayuda y gestión de tickets</span></a>
-          <a href="NodalGuard.html"><span class="item-name">NodalGuard</span><span class="item-desc">Monitoreo y seguridad de endpoints</span></a>
-          <a href="NodalCloud.html"><span class="item-name">NodalCloud</span><span class="item-desc">Backup y almacenamiento gestionado</span></a>
-          <a href="NodalFlow.html"><span class="item-name">NodalFlow</span><span class="item-desc">Automatización de procesos internos</span></a>
+          <a href="NodalDesk.html"><span class="item-name">NodalDesk</span><span class="item-desc" data-i18n="prod_desk_desc">Mesa de ayuda y gestión de tickets</span></a>
+          <a href="NodalGuard.html"><span class="item-name">NodalGuard</span><span class="item-desc" data-i18n="prod_guard_desc">Monitoreo y seguridad de endpoints</span></a>
+          <a href="NodalCloud.html"><span class="item-name">NodalCloud</span><span class="item-desc" data-i18n="prod_cloud_desc">Backup y almacenamiento gestionado</span></a>
+          <a href="NodalFlow.html"><span class="item-name">NodalFlow</span><span class="item-desc" data-i18n="prod_flow_desc">Automatización de procesos internos</span></a>
         </div>
       </div>
 
       <div class="navitem" id="navServicios">
-        <button onclick="toggleMenu('navServicios')">Servicios <span class="caret"></span></button>
+        <button type="button" aria-expanded="false" onclick="toggleMenu('navServicios')">
+          <span data-i18n="nav_services">Servicios</span> <span class="caret" aria-hidden="true"></span>
+        </button>
         <div class="dropdown">
-          <a href="SoporteGestionado.html"><span class="item-name">Soporte técnico gestionado</span><span class="item-desc">Atención remota y en sitio, 24/7</span></a>
-          <a href="Ciberseguridad.html"><span class="item-name">Ciberseguridad y auditoría</span><span class="item-desc">Pentesting, cumplimiento, respuesta a incidentes</span></a>
-          <a href="DesarrolloMedida.html"><span class="item-name">Desarrollo a medida</span><span class="item-desc">Software interno y aplicaciones web</span></a>
-          <a href="MigracionCloud.html"><span class="item-name">Migración a la nube</span><span class="item-desc">Consultoría e implementación en AWS y Azure</span></a>
+          <a href="SoporteGestionado.html"><span class="item-name" data-i18n="serv_support_name">Soporte técnico gestionado</span><span class="item-desc" data-i18n="serv_support_desc">Atención remota y en sitio, 24/7</span></a>
+          <a href="Ciberseguridad.html"><span class="item-name" data-i18n="serv_sec_name">Ciberseguridad y auditoría</span><span class="item-desc" data-i18n="serv_sec_desc">Pentesting, cumplimiento, respuesta a incidentes</span></a>
+          <a href="DesarrolloMedida.html"><span class="item-name" data-i18n="serv_dev_name">Desarrollo a medida</span><span class="item-desc" data-i18n="serv_dev_desc">Software interno y aplicaciones web</span></a>
+          <a href="MigracionCloud.html"><span class="item-name" data-i18n="serv_cloud_name">Migración a la nube</span><span class="item-desc" data-i18n="serv_cloud_desc">Consultoría e implementación en AWS y Azure</span></a>
         </div>
       </div>
 
-      <div class="navitem"><a href="index.html#nosotros">Quiénes somos</a></div>
-      <div class="navitem"><a href="index.html#contacto">Contacto</a></div>
+      <div class="navitem"><a href="index.html#nosotros" data-i18n="nav_about">Quiénes somos</a></div>
+      <div class="navitem"><a href="index.html#contacto" data-i18n="nav_contact">Contacto</a></div>
     </div>
 
     <div class="navright">
-      <a class="btn-ghost" href="index.html#contacto">Iniciar sesión</a>
-      <a class="btn-primary" href="pasareladepago.html">Contratar servicios</a>
-      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <select class="lang-select" id="langDesktop" aria-label="Seleccionar idioma" data-i18n-aria="lang_label">
+        <option value="es">ES · Español</option>
+        <option value="en">EN · English</option>
+        <option value="zh">ZH · 中文</option>
+      </select>
+      <a class="btn-ghost" href="index.html#contacto" data-i18n="login">Iniciar sesión</a>
+      <a class="btn-primary" href="pasareladepago.html" data-i18n="cta_hire">Contratar servicios</a>
+      <button type="button" class="hamburger" id="hamburger" aria-label="Abrir menú" data-i18n-aria="menu_open" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 </header>
 
-<div class="mobile-menu" id="mobileMenu">
+<div class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+  <div class="mobile-lang-row">
+    <label for="langMobile" data-i18n="lang_label_short">Idioma</label>
+    <select class="lang-select" id="langMobile">
+      <option value="es">Español</option>
+      <option value="en">English</option>
+      <option value="zh">中文 (简体)</option>
+    </select>
+  </div>
+
   <div class="mobile-navitem" id="mNavProductos">
-    <button onclick="toggleMobile('mNavProductos')">Productos <span class="caret"></span></button>
+    <button type="button" aria-expanded="false" onclick="toggleMobile('mNavProductos')">
+      <span data-i18n="nav_products">Productos</span> <span class="caret" aria-hidden="true"></span>
+    </button>
     <div class="mobile-dropdown">
-      <a href="NodalDesk.html"><span class="item-name">NodalDesk</span><span class="item-desc">Mesa de ayuda y gestión de tickets</span></a>
-      <a href="NodalGuard.html"><span class="item-name">NodalGuard</span><span class="item-desc">Monitoreo y seguridad de endpoints</span></a>
-      <a href="NodalCloud.html"><span class="item-name">NodalCloud</span><span class="item-desc">Backup y almacenamiento gestionado</span></a>
-      <a href="NodalFlow.html"><span class="item-name">NodalFlow</span><span class="item-desc">Automatización de procesos internos</span></a>
+      <a href="NodalDesk.html"><span class="item-name">NodalDesk</span><span class="item-desc" data-i18n="prod_desk_desc">Mesa de ayuda y gestión de tickets</span></a>
+      <a href="NodalGuard.html"><span class="item-name">NodalGuard</span><span class="item-desc" data-i18n="prod_guard_desc">Monitoreo y seguridad de endpoints</span></a>
+      <a href="NodalCloud.html"><span class="item-name">NodalCloud</span><span class="item-desc" data-i18n="prod_cloud_desc">Backup y almacenamiento gestionado</span></a>
+      <a href="NodalFlow.html"><span class="item-name">NodalFlow</span><span class="item-desc" data-i18n="prod_flow_desc">Automatización de procesos internos</span></a>
     </div>
   </div>
 
   <div class="mobile-navitem" id="mNavServicios">
-    <button onclick="toggleMobile('mNavServicios')">Servicios <span class="caret"></span></button>
+    <button type="button" aria-expanded="false" onclick="toggleMobile('mNavServicios')">
+      <span data-i18n="nav_services">Servicios</span> <span class="caret" aria-hidden="true"></span>
+    </button>
     <div class="mobile-dropdown">
-      <a href="SoporteGestionado.html"><span class="item-name">Soporte técnico gestionado</span><span class="item-desc">Atención remota y en sitio, 24/7</span></a>
-      <a href="Ciberseguridad.html"><span class="item-name">Ciberseguridad y auditoría</span><span class="item-desc">Pentesting, cumplimiento, respuesta a incidentes</span></a>
-      <a href="DesarrolloMedida.html"><span class="item-name">Desarrollo a medida</span><span class="item-desc">Software interno y aplicaciones web</span></a>
-      <a href="MigracionCloud.html"><span class="item-name">Migración a la nube</span><span class="item-desc">Consultoría e implementación en AWS y Azure</span></a>
+      <a href="SoporteGestionado.html"><span class="item-name" data-i18n="serv_support_name">Soporte técnico gestionado</span><span class="item-desc" data-i18n="serv_support_desc">Atención remota y en sitio, 24/7</span></a>
+      <a href="Ciberseguridad.html"><span class="item-name" data-i18n="serv_sec_name">Ciberseguridad y auditoría</span><span class="item-desc" data-i18n="serv_sec_desc">Pentesting, cumplimiento, respuesta a incidentes</span></a>
+      <a href="DesarrolloMedida.html"><span class="item-name" data-i18n="serv_dev_name">Desarrollo a medida</span><span class="item-desc" data-i18n="serv_dev_desc">Software interno y aplicaciones web</span></a>
+      <a href="MigracionCloud.html"><span class="item-name" data-i18n="serv_cloud_name">Migración a la nube</span><span class="item-desc" data-i18n="serv_cloud_desc">Consultoría e implementación en AWS y Azure</span></a>
     </div>
   </div>
 
-  <div class="mobile-navitem"><a href="index.html#nosotros" onclick="closeMobileMenu()">Quiénes somos</a></div>
-  <div class="mobile-navitem"><a href="index.html#contacto" onclick="closeMobileMenu()">Contacto</a></div>
+  <div class="mobile-navitem"><a href="index.html#nosotros" onclick="closeMobileMenu()" data-i18n="nav_about">Quiénes somos</a></div>
+  <div class="mobile-navitem"><a href="index.html#contacto" onclick="closeMobileMenu()" data-i18n="nav_contact">Contacto</a></div>
 
   <div class="mobile-cta">
-    <a class="btn-ghost" href="index.html#contacto" onclick="closeMobileMenu()">Iniciar sesión</a>
-    <a class="btn-primary" href="pasareladepago.html" onclick="closeMobileMenu()">Contratar servicios</a>
+    <a class="btn-ghost" href="index.html#contacto" onclick="closeMobileMenu()" data-i18n="login">Iniciar sesión</a>
+    <a class="btn-primary" href="pasareladepago.html" onclick="closeMobileMenu()" data-i18n="cta_hire">Contratar servicios</a>
   </div>
 </div>
 
-<div class="wrap breadcrumb">
-  <a href="index.html">Inicio</a> / <a href="index.html#productos">Productos</a> / NodalGuard
-</div>
+<main id="main-content">
+  <nav class="wrap breadcrumb" aria-label="Ruta de navegación">
+    <a href="index.html" data-i18n="bc_home">Inicio</a> / <a href="index.html#productos" data-i18n="nav_products">Productos</a> / <span>NodalGuard</span>
+  </nav>
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="product-tag">Producto 02 · Ciberseguridad & Endpoints</span>
-      <h1>Seguridad y salud de tus equipos en tiempo real.</h1>
-      <p class="lede">NodalGuard supervisa cada ordenador y servidor de la red, bloquea amanezas tipo ransomware, aplica parches automáticamente y detecta anomalías antes de que causen estragos.</p>
-      <div class="hero-ctas">
-        <a class="btn-primary" href="pasareladepago.html">Contratar servicios</a>
-        <a class="btn-ghost" href="#precios">Ver precios</a>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="product-tag" data-i18n="hero_tag">Producto 02 · Ciberseguridad y Endpoints</span>
+        <h1 id="hero-heading" data-i18n="hero_h1">Seguridad y salud de tus equipos en tiempo real.</h1>
+        <p class="lede" data-i18n="hero_lede">NodalGuard supervisa cada ordenador y servidor de la red, bloquea amenazas tipo ransomware, aplica parches automáticamente y detecta anomalías con alertas e informes escritos.</p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="pasareladepago.html" data-i18n="cta_hire">Contratar servicios</a>
+          <a class="btn-ghost" href="#precios" data-i18n="hero_cta_prices">Ver precios</a>
+        </div>
+      </div>
+
+      <div class="dash" aria-label="Panel de telemetría de endpoints de ejemplo">
+        <div class="dash-top">
+          <span class="dash-title" data-i18n="dash_title">NodalGuard — Telemetría global</span>
+          <span class="dash-status" role="status"><span class="dot-live" aria-hidden="true"></span><span data-i18n="dash_status">protección activa</span></span>
+        </div>
+        <div class="dash-body">
+          <div class="metric"><div class="m-label" data-i18n="m_agents">Agentes activos</div><div class="m-val up">142/142</div></div>
+          <div class="metric"><div class="m-label" data-i18n="m_threats">Amenazas (30 días)</div><div class="m-val up" data-i18n="m_threats_val">0 activas</div></div>
+          <div class="metric"><div class="m-label" data-i18n="m_patches">Parches pendientes</div><div class="m-val warn" data-i18n="m_patches_val">3 pendientes</div></div>
+          <div class="metric"><div class="m-label" data-i18n="m_enc">Cifrado de disco</div><div class="m-val up">100% OK</div></div>
+        </div>
+        <div class="guard-row">
+          <span class="g-host">workstation-mad-04</span>
+          <span class="g-status"><span class="dot-live" aria-hidden="true"></span><span data-i18n="row_1_s">Antivirus EDR actualizado</span></span>
+        </div>
+        <div class="guard-row">
+          <span class="g-host">srv-db-principal</span>
+          <span class="g-status"><span class="dot-live" aria-hidden="true"></span><span data-i18n="row_2_s">Firewall activo — Reglas OK</span></span>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="dash">
-      <div class="dash-top">
-        <span class="dash-title">NodalGuard — Telemetría global</span>
-        <span class="dash-status"><span class="dot-live"></span>protección activa</span>
-      </div>
-      <div class="dash-body">
-        <div class="metric"><div class="m-label">Agentes activos</div><div class="m-val up">142/142</div></div>
-        <div class="metric"><div class="m-label">Amenazas (30 días)</div><div class="m-val up">0 activas</div></div>
-        <div class="metric"><div class="m-label">Parches pendientes</div><div class="m-val warn">3 pendientes</div></div>
-        <div class="metric"><div class="m-label">Cifrado de disco</div><div class="m-val up">100% OK</div></div>
-      </div>
-      <div class="guard-row">
-        <span class="g-host">workstation-mad-04</span>
-        <span class="g-status"><span class="dot-live"></span>Antivirus EDR actualizado</span>
-      </div>
-      <div class="guard-row">
-        <span class="g-host">srv-db-principal</span>
-        <span class="g-status"><span class="dot-live"></span>Firewall activo — Reglas OK</span>
-      </div>
-    </div>
+  <div class="wrap strip" aria-label="Indicadores de NodalGuard">
+    <div class="strip-item"><div class="num">100%</div><div class="label" data-i18n="strip_1">equipos con cifrado BitLocker/FileVault</div></div>
+    <div class="strip-item"><div class="num" data-i18n="strip_2_n">&lt; 1 min</div><div class="label" data-i18n="strip_2">tiempo de aislamiento de un endpoint infectado</div></div>
+    <div class="strip-item"><div class="num">24/7</div><div class="label" data-i18n="strip_3">detección automatizada de anomalías</div></div>
+    <div class="strip-item"><div class="num">0</div><div class="label" data-i18n="strip_4">interrupciones en la jornada de los empleados</div></div>
   </div>
-</section>
 
-<div class="wrap strip">
-  <div class="strip-item"><div class="num">100%</div><div class="label">equipos con cifrado BitLocker/FileVault</div></div>
-  <div class="strip-item"><div class="num">&lt; 1 min</div><div class="label">tiempo de aislamiento de un endpoint infectado</div></div>
-  <div class="strip-item"><div class="num">24/7</div><div class="label">detección automatizada de anomalías</div></div>
-  <div class="strip-item"><div class="num">0</div><div class="label">interrupciones en la jornada de los empleados</div></div>
-</div>
+  <section class="section" id="funciones" aria-labelledby="inc-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="inc-heading" data-i18n="inc_title">Qué incluye</h2>
+        <p data-i18n="inc_desc">Protección integral para puestos de trabajo Windows, Mac y servidores Linux sin sobrecargar la red ni ralentizar los equipos.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <span class="f-num">01</span>
+          <h3 data-i18n="feat_1_t">EDR / Antivirus Next-Gen</h3>
+          <p data-i18n="feat_1_d">Análisis de comportamiento en tiempo real que detiene ransomware y malware no catalogado previamente.</p>
+        </div>
+        <div class="feature">
+          <span class="f-num">02</span>
+          <h3 data-i18n="feat_2_t">Gestión de Parches</h3>
+          <p data-i18n="feat_2_d">Actualización automatizada del sistema operativo y aplicaciones de terceros fuera del horario laboral.</p>
+        </div>
+        <div class="feature">
+          <span class="f-num">03</span>
+          <h3 data-i18n="feat_3_t">Control de USB y Dispositivos</h3>
+          <p data-i18n="feat_3_d">Bloqueo de periféricos no autorizados y puertos de datos para evitar fugas de información sensible.</p>
+        </div>
+        <div class="feature">
+          <span class="f-num">04</span>
+          <h3 data-i18n="feat_4_t">Auditoría de Software</h3>
+          <p data-i18n="feat_4_d">Inventario continuo del software instalado en la empresa para detectar aplicaciones no autorizadas (Shadow IT).</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="section" id="funciones">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Qué incluye</h2>
-      <p>Protección integral para puestos de trabajo Windows, Mac y servidores Linux sin sobrecargar la red ni ralentizar los equipos.</p>
-    </div>
-    <div class="features">
-      <div class="feature">
-        <span class="f-num">01</span>
-        <h3>EDR / Antivirus Next-Gen</h3>
-        <p>Análisis de comportamiento en tiempo real que detiene ransomware y malware no catalogado previamente.</p>
+  <section class="section" aria-labelledby="how-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-heading" data-i18n="how_title">Cómo funciona</h2>
+        <p data-i18n="how_desc">Un agente ligero en cada equipo conectado a nuestra central de respuesta.</p>
       </div>
-      <div class="feature">
-        <span class="f-num">02</span>
-        <h3>Gestión de Parches</h3>
-        <p>Actualización automatizada del sistema operativo y aplicaciones de terceros fuera del horario laboral.</p>
-      </div>
-      <div class="feature">
-        <span class="f-num">03</span>
-        <h3>Control de USB y Dispositivos</h3>
-        <p>Bloqueo de periféricos no autorizados y puertos de datos para evitar fugas de información sensible.</p>
-      </div>
-      <div class="feature">
-        <span class="f-num">04</span>
-        <h3>Auditoría de Software</h3>
-        <p>Inventario continuo del software instalado en la empresa para detectar aplicaciones no autorizadas (Shadow IT).</p>
+      <div class="flow">
+        <div class="flow-step">
+          <span class="step-num" data-i18n="step_1_n">Paso 1</span>
+          <h3 data-i18n="step_1_t">Despliegue en 1 clic</h3>
+          <p data-i18n="step_1_d">Instalación remota silenciosa en toda la flota de ordenadores mediante política de grupo o script sencillo.</p>
+        </div>
+        <div class="flow-step">
+          <span class="step-num" data-i18n="step_2_n">Paso 2</span>
+          <h3 data-i18n="step_2_t">Análisis continuo</h3>
+          <p data-i18n="step_2_d">El agente monitorea procesos, archivos y conexiones de red de fondo sin ralentizar la experiencia del usuario.</p>
+        </div>
+        <div class="flow-step">
+          <span class="step-num" data-i18n="step_3_n">Paso 3</span>
+          <h3 data-i18n="step_3_t">Respuesta automática</h3>
+          <p data-i18n="step_3_d">Ante cualquier comportamiento sospechoso, el equipo se aísla de la red instantáneamente y se envía aviso escrito al SOC.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Cómo funciona</h2>
-      <p>Un agente ligero en cada equipo conectado a nuestra central de respuesta.</p>
+  <section class="section" id="precios" aria-labelledby="prices-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="prices-heading" data-i18n="prices_title">Precios</h2>
+        <p data-i18n="prices_desc">Sin costes ocultos. Facturación mensual ajustada exactamente al número de equipos protegidos.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3 data-i18n="plan_1_t">Básico</h3>
+          <span class="plan-price" data-i18n="plan_1_p">4 €</span>
+          <span class="plan-per" data-i18n="plan_1_per">por dispositivo / mes</span>
+          <ul>
+            <li data-i18n="plan_1_l1">Antivirus Next-Gen EDR</li>
+            <li data-i18n="plan_1_l2">Monitoreo de estado de salud</li>
+            <li data-i18n="plan_1_l3">Inventario de hardware y software</li>
+          </ul>
+          <a class="btn-ghost" href="pasareladepago.html" data-i18n="plan_1_cta">Probar gratis</a>
+        </div>
+        <div class="plan featured">
+          <h3>Pro Guard</h3>
+          <span class="plan-price" data-i18n="plan_2_p">7 €</span>
+          <span class="plan-per" data-i18n="plan_2_per">por dispositivo / mes</span>
+          <ul>
+            <li data-i18n="plan_2_l1">Todo lo de Básico</li>
+            <li data-i18n="plan_2_l2">Gestión y parcheo automático</li>
+            <li data-i18n="plan_2_l3">Aislamiento de red ante incidentes</li>
+            <li data-i18n="plan_2_l4">Cifrado BitLocker/FileVault gestionado</li>
+          </ul>
+          <a class="btn-primary" href="pasareladepago.html" data-i18n="cta_hire">Contratar servicios</a>
+        </div>
+        <div class="plan">
+          <h3 data-i18n="plan_3_t">Servidores</h3>
+          <span class="plan-price" data-i18n="plan_3_p">15 €</span>
+          <span class="plan-per" data-i18n="plan_3_per">por servidor / mes</span>
+          <ul>
+            <li data-i18n="plan_3_l1">Diseñado para Linux y Win Server</li>
+            <li data-i18n="plan_3_l2">Auditoría de integridad de archivos</li>
+            <li data-i18n="plan_3_l3">Soporte de cumplimiento y logs</li>
+          </ul>
+          <a class="btn-ghost" href="pasareladepago.html" data-i18n="plan_3_cta">Hablar con ventas</a>
+        </div>
+      </div>
     </div>
-    <div class="flow">
-      <div class="flow-step">
-        <span class="step-num">Paso 1</span>
-        <h3>Despliegue en 1 clic</h3>
-        <p>Instalación remota silenciosa en toda la flota de ordenadores mediante política de grupo o script sencillo.</p>
-      </div>
-      <div class="flow-step">
-        <span class="step-num">Paso 2</span>
-        <h3>Análisis continuo</h3>
-        <p>El agente monitorea procesos, archivos y conexiones de red de fondo sin ralentizar la experiencia del usuario.</p>
-      </div>
-      <div class="flow-step">
-        <span class="step-num">Paso 3</span>
-        <h3>Respuesta automática</h3>
-        <p>Ante cualquier comportamiento sospechoso, el equipo se aisla de la red instantáneamente y el SOC es notificado.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="precios">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Precios</h2>
-      <p>Sin costes ocultos. Facturación mensual ajustada exactamente al número de equipos protegidos.</p>
-    </div>
-    <div class="plans">
-      <div class="plan">
-        <h3>Básico</h3>
-        <span class="plan-price">4 €</span>
-        <span class="plan-per">por dispositivo / mes</span>
-        <ul>
-          <li>Antivirus Next-Gen EDR</li>
-          <li>Monitoreo de estado de salud</li>
-          <li>Inventario de hardware y software</li>
-        </ul>
-        <a class="btn-ghost" href="pasareladepago.html">Probar gratis</a>
-      </div>
-      <div class="plan featured">
-        <h3>Pro Guard</h3>
-        <span class="plan-price">7 €</span>
-        <span class="plan-per">por dispositivo / mes</span>
-        <ul>
-          <li>Todo lo de Básico</li>
-          <li>Gestión y parcheo automático</li>
-          <li>Aislamiento de red ante incidentes</li>
-          <li>Cifrado BitLocker/FileVault gestionado</li>
-        </ul>
-        <a class="btn-primary" href="pasareladepago.html">Contratar servicios</a>
-      </div>
-      <div class="plan">
-        <h3>Servidores</h3>
-        <span class="plan-price">15 €</span>
-        <span class="plan-per">por servidor / mes</span>
-        <ul>
-          <li>Diseñado para Linux y Win Server</li>
-          <li>Auditoría de integridad de archivos</li>
-          <li>Soporte de cumplimiento y logs</li>
-        </ul>
-        <a class="btn-ghost" href="pasareladepago.html">Hablar con ventas</a>
+  <section class="section" style="border-bottom:none;" aria-labelledby="quote-heading">
+    <div class="wrap">
+      <h2 id="quote-heading" class="skip-link" style="position:static; left:auto; background:none; color:var(--ink); padding:0 0 18px; font-size:24px;" data-i18n="quote_sec_title">Testimonio de cliente</h2>
+      <div class="quote-block">
+        <p data-i18n="quote_text">Un empleado descargó por error un adjunto malicioso que intentó cifrar los archivos del equipo. NodalGuard cortó la conexión del equipo en menos de un minuto y evitó que afectara al servidor de la empresa.</p>
+        <div class="who" data-i18n="quote_who">Javier G. — director de tecnología, firma financiera</div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" style="border-bottom:none;">
-  <div class="wrap">
-    <div class="quote-block">
-      <p>Un empleado descargó por error un adjunto malicioso que intentó cifrar los archivos del equipo. NodalGuard cortó la conexión del equipo en menos de un minuto y evitó que afectara al servidor de la empresa.</p>
-      <div class="who">Javier G. — director de tecnología, firma financiera</div>
-    </div>
-  </div>
-</section>
-
-<section class="cta" id="contacto">
-  <div class="wrap">
-    <div class="cta-box">
-      <h2>Asegura la red de tu empresa hoy mismo.</h2>
-      <div style="display:flex; gap:14px; flex-wrap:wrap;">
-        <a class="btn-primary" href="pasareladepago.html">Contratar servicios</a>
-        <a class="btn-ghost" href="index.html#servicios">Ver servicios de ciberseguridad</a>
+  <section class="cta" id="contacto" aria-labelledby="cta-heading">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2 id="cta-heading" data-i18n="cta_title">Asegura la red de tu empresa hoy mismo.</h2>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a class="btn-primary" href="pasareladepago.html" data-i18n="cta_hire">Contratar servicios</a>
+          <a class="btn-ghost" href="Ciberseguridad.html" data-i18n="cta_sec">Ver servicios de ciberseguridad</a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="logo" href="index.html" style="margin-bottom:12px;">
-          <svg width="26" height="26" viewBox="0 0 30 30" fill="none">
+        <a class="logo" href="index.html" style="margin-bottom:12px;" aria-label="Nodal inicio">
+          <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
             <circle cx="7" cy="15" r="3.2" fill="#14181C"/>
-            <circle cx="23" cy="7" r="3.2" fill="#3454D1"/>
-            <circle cx="23" cy="23" r="3.2" fill="#3454D1"/>
+            <circle cx="23" cy="7" r="3.2" fill="#2B48B8"/>
+            <circle cx="23" cy="23" r="3.2" fill="#2B48B8"/>
             <line x1="7" y1="15" x2="23" y2="7" stroke="#14181C" stroke-width="1.4"/>
             <line x1="7" y1="15" x2="23" y2="23" stroke="#14181C" stroke-width="1.4"/>
           </svg>
           <span class="logo-word">nodal<span class="dot">.</span></span>
         </a>
-        <p style="color:var(--ink-dim); font-size:14px; max-width:32ch;">Sistemas y soporte informático para empresas. Sitio de demostración con fines de prueba.</p>
+        <p style="color:var(--ink-dim); font-size:14px; max-width:32ch; margin:0;" data-i18n="foot_desc">Sistemas y soporte informático para empresas. Sitio de demostración con fines de prueba.</p>
       </div>
       <div>
-        <h4>Productos</h4>
-        <ul><li><a href="NodalDesk.html">NodalDesk</a></li><li><a href="NodalGuard.html">NodalGuard</a></li><li><a href="NodalCloud.html">NodalCloud</a></li><li><a href="NodalFlow.html">NodalFlow</a></li></ul>
+        <h4 data-i18n="nav_products">Productos</h4>
+        <ul>
+          <li><a href="NodalDesk.html">NodalDesk</a></li>
+          <li><a href="NodalGuard.html">NodalGuard</a></li>
+          <li><a href="NodalCloud.html">NodalCloud</a></li>
+          <li><a href="NodalFlow.html">NodalFlow</a></li>
+        </ul>
       </div>
       <div>
-        <h4>Servicios</h4>
-        <ul><li><a href="SoporteGestionado.html">Soporte gestionado</a></li><li><a href="Ciberseguridad.html">Ciberseguridad</a></li><li><a href="DesarrolloMedida.html">Desarrollo a medida</a></li><li><a href="MigracionCloud.html">Migración cloud</a></li></ul>
+        <h4 data-i18n="nav_services">Servicios</h4>
+        <ul>
+          <li><a href="SoporteGestionado.html" data-i18n="foot_support">Soporte gestionado</a></li>
+          <li><a href="Ciberseguridad.html" data-i18n="foot_sec">Ciberseguridad</a></li>
+          <li><a href="DesarrolloMedida.html" data-i18n="foot_dev">Desarrollo a medida</a></li>
+          <li><a href="MigracionCloud.html" data-i18n="foot_cloud">Migración cloud</a></li>
+        </ul>
       </div>
       <div>
-        <h4>Compañía</h4>
-        <ul><li><a href="index.html#nosotros">Quiénes somos</a></li><li><a href="#">Empleo</a></li><li><a href="index.html#contacto">Contacto</a></li></ul>
+        <h4 data-i18n="foot_company">Compañía</h4>
+        <ul>
+          <li><a href="index.html#nosotros" data-i18n="nav_about">Quiénes somos</a></li>
+          <li><a href="#" data-i18n="foot_jobs">Empleo</a></li>
+          <li><a href="index.html#contacto" data-i18n="nav_contact">Contacto</a></li>
+        </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Nodal Sistemas — sitio de prueba</span>
-      <span>Madrid, España</span>
+      <span data-i18n="foot_copy">© 2026 Nodal Sistemas — sitio de prueba</span>
+      <span data-i18n="foot_loc">Madrid, España</span>
     </div>
   </div>
 </footer>
 
 <script>
+  const TRANSLATIONS = {
+    es: {
+      page_title: "NodalGuard — Monitoreo y seguridad de endpoints | Nodal",
+      skip_link: "Saltar al contenido principal",
+      lang_label: "Seleccionar idioma",
+      lang_label_short: "Idioma",
+      menu_open: "Abrir menú",
+      nav_products: "Productos",
+      nav_services: "Servicios",
+      nav_about: "Quiénes somos",
+      nav_contact: "Contacto",
+      login: "Iniciar sesión",
+      cta_hire: "Contratar servicios",
+      bc_home: "Inicio",
+      prod_desk_desc: "Mesa de ayuda y gestión de tickets",
+      prod_guard_desc: "Monitoreo y seguridad de endpoints",
+      prod_cloud_desc: "Backup y almacenamiento gestionado",
+      prod_flow_desc: "Automatización de procesos internos",
+      serv_support_name: "Soporte técnico gestionado",
+      serv_support_desc: "Atención remota y en sitio, 24/7",
+      serv_sec_name: "Ciberseguridad y auditoría",
+      serv_sec_desc: "Pentesting, cumplimiento, respuesta a incidentes",
+      serv_dev_name: "Desarrollo a medida",
+      serv_dev_desc: "Software interno y aplicaciones web",
+      serv_cloud_name: "Migración a la nube",
+      serv_cloud_desc: "Consultoría e implementación en AWS y Azure",
+      hero_tag: "Producto 02 · Ciberseguridad y Endpoints",
+      hero_h1: "Seguridad y salud de tus equipos en tiempo real.",
+      hero_lede: "NodalGuard supervisa cada ordenador y servidor de la red, bloquea amenazas tipo ransomware, aplica parches automáticamente y detecta anomalías con alertas e informes escritos.",
+      hero_cta_prices: "Ver precios",
+      dash_title: "NodalGuard — Telemetría global",
+      dash_status: "protección activa",
+      m_agents: "Agentes activos",
+      m_threats: "Amenazas (30 días)",
+      m_threats_val: "0 activas",
+      m_patches: "Parches pendientes",
+      m_patches_val: "3 pendientes",
+      m_enc: "Cifrado de disco",
+      row_1_s: "Antivirus EDR actualizado",
+      row_2_s: "Firewall activo — Reglas OK",
+      strip_1: "equipos con cifrado BitLocker/FileVault",
+      strip_2_n: "< 1 min",
+      strip_2: "tiempo de aislamiento de un endpoint infectado",
+      strip_3: "detección automatizada de anomalías",
+      strip_4: "interrupciones en la jornada de los empleados",
+      inc_title: "Qué incluye",
+      inc_desc: "Protección integral para puestos de trabajo Windows, Mac y servidores Linux sin sobrecargar la red ni ralentizar los equipos.",
+      feat_1_t: "EDR / Antivirus Next-Gen",
+      feat_1_d: "Análisis de comportamiento en tiempo real que detiene ransomware y malware no catalogado previamente.",
+      feat_2_t: "Gestión de Parches",
+      feat_2_d: "Actualización automatizada del sistema operativo y aplicaciones de terceros fuera del horario laboral.",
+      feat_3_t: "Control de USB y Dispositivos",
+      feat_3_d: "Bloqueo de periféricos no autorizados y puertos de datos para evitar fugas de información sensible.",
+      feat_4_t: "Auditoría de Software",
+      feat_4_d: "Inventario continuo del software instalado en la empresa para detectar aplicaciones no autorizadas (Shadow IT).",
+      how_title: "Cómo funciona",
+      how_desc: "Un agente ligero en cada equipo conectado a nuestra central de respuesta.",
+      step_1_n: "Paso 1",
+      step_1_t: "Despliegue en 1 clic",
+      step_1_d: "Instalación remota silenciosa en toda la flota de ordenadores mediante política de grupo o script sencillo.",
+      step_2_n: "Paso 2",
+      step_2_t: "Análisis continuo",
+      step_2_d: "El agente monitorea procesos, archivos y conexiones de red de fondo sin ralentizar la experiencia del usuario.",
+      step_3_n: "Paso 3",
+      step_3_t: "Respuesta automática",
+      step_3_d: "Ante cualquier comportamiento sospechoso, el equipo se aísla de la red instantáneamente y se envía aviso escrito al SOC.",
+      prices_title: "Precios",
+      prices_desc: "Sin costes ocultos. Facturación mensual ajustada exactamente al número de equipos protegidos.",
+      plan_1_t: "Básico",
+      plan_1_p: "4 €",
+      plan_1_per: "por dispositivo / mes",
+      plan_1_l1: "Antivirus Next-Gen EDR",
+      plan_1_l2: "Monitoreo de estado de salud",
+      plan_1_l3: "Inventario de hardware y software",
+      plan_1_cta: "Probar gratis",
+      plan_2_p: "7 €",
+      plan_2_per: "por dispositivo / mes",
+      plan_2_l1: "Todo lo de Básico",
+      plan_2_l2: "Gestión y parcheo automático",
+      plan_2_l3: "Aislamiento de red ante incidentes",
+      plan_2_l4: "Cifrado BitLocker/FileVault gestionado",
+      plan_3_t: "Servidores",
+      plan_3_p: "15 €",
+      plan_3_per: "por servidor / mes",
+      plan_3_l1: "Diseñado para Linux y Win Server",
+      plan_3_l2: "Auditoría de integridad de archivos",
+      plan_3_l3: "Soporte de cumplimiento y logs",
+      plan_3_cta: "Hablar con ventas",
+      quote_sec_title: "Testimonio de cliente",
+      quote_text: "Un empleado descargó por error un adjunto malicioso que intentó cifrar los archivos del equipo. NodalGuard cortó la conexión del equipo en menos de un minuto y evitó que afectara al servidor de la empresa.",
+      quote_who: "Javier G. — director de tecnología, firma financiera",
+      cta_title: "Asegura la red de tu empresa hoy mismo.",
+      cta_sec: "Ver servicios de ciberseguridad",
+      foot_desc: "Sistemas y soporte informático para empresas. Sitio de demostración con fines de prueba.",
+      foot_support: "Soporte gestionado",
+      foot_sec: "Ciberseguridad",
+      foot_dev: "Desarrollo a medida",
+      foot_cloud: "Migración cloud",
+      foot_company: "Compañía",
+      foot_jobs: "Empleo",
+      foot_copy: "© 2026 Nodal Sistemas — sitio de prueba",
+      foot_loc: "Madrid, España"
+    },
+    en: {
+      page_title: "NodalGuard — Endpoint Monitoring & Security | Nodal",
+      skip_link: "Skip to main content",
+      lang_label: "Select language",
+      lang_label_short: "Language",
+      menu_open: "Open menu",
+      nav_products: "Products",
+      nav_services: "Services",
+      nav_about: "About us",
+      nav_contact: "Contact",
+      login: "Log in",
+      cta_hire: "Get started",
+      bc_home: "Home",
+      prod_desk_desc: "Service desk and ticket management",
+      prod_guard_desc: "Endpoint monitoring and security",
+      prod_cloud_desc: "Managed backup and storage",
+      prod_flow_desc: "Internal workflow automation",
+      serv_support_name: "Managed IT support",
+      serv_support_desc: "Remote and on-site support, 24/7",
+      serv_sec_name: "Cybersecurity & auditing",
+      serv_sec_desc: "Pentesting, compliance, incident response",
+      serv_dev_name: "Custom development",
+      serv_dev_desc: "Internal software and web apps",
+      serv_cloud_name: "Cloud migration",
+      serv_cloud_desc: "AWS & Azure consulting and rollout",
+      hero_tag: "Product 02 · Cybersecurity & Endpoints",
+      hero_h1: "Endpoint security and health in real time.",
+      hero_lede: "NodalGuard monitors every workstation and server on your network, blocks ransomware threats, deploys patches automatically, and flags anomalies with written alerts and reports.",
+      hero_cta_prices: "View pricing",
+      dash_title: "NodalGuard — Global Telemetry",
+      dash_status: "protection active",
+      m_agents: "Active agents",
+      m_threats: "Threats (30 days)",
+      m_threats_val: "0 active",
+      m_patches: "Pending patches",
+      m_patches_val: "3 pending",
+      m_enc: "Disk encryption",
+      row_1_s: "EDR antivirus up to date",
+      row_2_s: "Firewall active — Rules OK",
+      strip_1: "devices with BitLocker/FileVault encryption",
+      strip_2_n: "< 1 min",
+      strip_2: "time to isolate an infected endpoint",
+      strip_3: "automated anomaly detection",
+      strip_4: "disruptions to employee workdays",
+      inc_title: "What's included",
+      inc_desc: "Comprehensive protection for Windows, Mac workstations, and Linux servers without slowing down users or the network.",
+      feat_1_t: "Next-Gen EDR / Antivirus",
+      feat_1_d: "Real-time behavioral analysis that stops ransomware and previously unseen malware.",
+      feat_2_t: "Patch Management",
+      feat_2_d: "Automated OS and third-party app updates outside working hours.",
+      feat_3_t: "USB & Device Control",
+      feat_3_d: "Blocks unauthorized peripherals and data ports to prevent sensitive data leaks.",
+      feat_4_t: "Software Auditing",
+      feat_4_d: "Continuous inventory of installed software to spot unauthorized apps (Shadow IT).",
+      how_title: "How it works",
+      how_desc: "A lightweight agent on every device connected to our response center.",
+      step_1_n: "Step 1",
+      step_1_t: "1-click rollout",
+      step_1_d: "Silent remote installation across your fleet via group policy or a simple script.",
+      step_2_n: "Step 2",
+      step_2_t: "Continuous analysis",
+      step_2_d: "The agent monitors processes, files, and network connections in the background without slowing users down.",
+      step_3_n: "Step 3",
+      step_3_t: "Automated response",
+      step_3_d: "On suspicious behavior, the endpoint is isolated immediately and a written alert is sent to the SOC.",
+      prices_title: "Pricing",
+      prices_desc: "No hidden fees. Monthly billing matched to the exact number of protected devices.",
+      plan_1_t: "Basic",
+      plan_1_p: "€4",
+      plan_1_per: "per device / month",
+      plan_1_l1: "Next-Gen EDR antivirus",
+      plan_1_l2: "Health status monitoring",
+      plan_1_l3: "Hardware & software inventory",
+      plan_1_cta: "Try for free",
+      plan_2_p: "€7",
+      plan_2_per: "per device / month",
+      plan_2_l1: "Everything in Basic",
+      plan_2_l2: "Automated patch management",
+      plan_2_l3: "Incident network isolation",
+      plan_2_l4: "Managed BitLocker/FileVault encryption",
+      plan_3_t: "Servers",
+      plan_3_p: "€15",
+      plan_3_per: "per server / month",
+      plan_3_l1: "Built for Linux & Win Server",
+      plan_3_l2: "File integrity auditing",
+      plan_3_l3: "Compliance & log support",
+      plan_3_cta: "Talk to sales",
+      quote_sec_title: "Client testimonial",
+      quote_text: "An employee accidentally opened a malicious attachment that tried to encrypt files on the machine. NodalGuard cut the device's network connection in under a minute and kept our server safe.",
+      quote_who: "Javier G. — CTO, Financial Firm",
+      cta_title: "Secure your company network today.",
+      cta_sec: "See cybersecurity services",
+      foot_desc: "IT systems and support for businesses. Demo site for testing purposes.",
+      foot_support: "Managed support",
+      foot_sec: "Cybersecurity",
+      foot_dev: "Custom development",
+      foot_cloud: "Cloud migration",
+      foot_company: "Company",
+      foot_jobs: "Careers",
+      foot_copy: "© 2026 Nodal Sistemas — demo site",
+      foot_loc: "Madrid, Spain"
+    },
+    zh: {
+      page_title: "NodalGuard — 终端监控与安全防护 | Nodal",
+      skip_link: "跳转到主要内容",
+      lang_label: "选择语言",
+      lang_label_short: "语言",
+      menu_open: "打开菜单",
+      nav_products: "产品",
+      nav_services: "服务",
+      nav_about: "关于我们",
+      nav_contact: "联系我们",
+      login: "登录",
+      cta_hire: "立即咨询与签约",
+      bc_home: "首页",
+      prod_desk_desc: "服务台与工单管理",
+      prod_guard_desc: "终端监控与安全防护",
+      prod_cloud_desc: "托管备份与存储",
+      prod_flow_desc: "内部工作流自动化",
+      serv_support_name: "托管技术支持",
+      serv_support_desc: "7×24 远程与现场支持",
+      serv_sec_name: "网络安全与审计",
+      serv_sec_desc: "渗透测试、合规审查、事件响应",
+      serv_dev_name: "定制开发",
+      serv_dev_desc: "内部软件与 Web 应用",
+      serv_cloud_name: "上云迁移",
+      serv_cloud_desc: "AWS 与 Azure 咨询及实施",
+      hero_tag: "产品 02 · 网络安全与终端防护",
+      hero_h1: "实时守护终端安全与运行状态。",
+      hero_lede: "NodalGuard 全面监控网络中的每台电脑与服务器，拦截勒索威胁，自动部署补丁，并以书面告警与报告及时发现异常。",
+      hero_cta_prices: "查看价格",
+      dash_title: "NodalGuard — 全局遥测",
+      dash_status: "防护已启用",
+      m_agents: "在线探针数",
+      m_threats: "近 30 天威胁",
+      m_threats_val: "0 项活跃",
+      m_patches: "待装补丁",
+      m_patches_val: "3 项待装",
+      m_enc: "磁盘加密状态",
+      row_1_s: "EDR 防病毒已更新",
+      row_2_s: "防火墙已启用 · 策略正常",
+      strip_1: "设备已启用 BitLocker/FileVault 加密",
+      strip_2_n: "< 1 分钟",
+      strip_2: "隔离受感染终端的响应耗时",
+      strip_3: "全天候自动化异常检测",
+      strip_4: "对员工日常工作的干扰次数",
+      inc_title: "包含功能",
+      inc_desc: "为 Windows、Mac 终端及 Linux 服务器提供全面防护，不占用多余带宽，不拖慢设备运行。",
+      feat_1_t: "新一代 EDR / 防病毒",
+      feat_1_d: "实时行为分析，阻断勒索软件与未知恶意程序。",
+      feat_2_t: "补丁管理",
+      feat_2_d: "在非工作时段自动更新操作系统及常用第三方软件。",
+      feat_3_t: "USB 与外设管控",
+      feat_3_d: "限制未授权外设与数据端口，防范敏感信息外泄。",
+      feat_4_t: "软件资产审计",
+      feat_4_d: "持续盘点企业内已安装软件，及时识别未授权应用（影子 IT）。",
+      how_title: "工作方式",
+      how_desc: "轻量探针部署至每台设备，连接至响应中心。",
+      step_1_n: "第一步",
+      step_1_t: "一键批量部署",
+      step_1_d: "通过组策略或简单脚本，在终端设备上静默远程安装。",
+      step_2_n: "第二步",
+      step_2_t: "持续后台分析",
+      step_2_d: "探针在后台监控进程、文件与网络连接，不影响用户正常操作。",
+      step_3_n: "第三步",
+      step_3_t: "自动响应处置",
+      step_3_d: "发现可疑行为时立即隔离终端网络，并向 SOC 发送书面告警。",
+      prices_title: "价格方案",
+      prices_desc: "无隐性费用，按受保护设备实际数量按月计费。",
+      plan_1_t: "基础版",
+      plan_1_p: "4 €",
+      plan_1_per: "每台设备 / 月",
+      plan_1_l1: "新一代 EDR 防病毒",
+      plan_1_l2: "设备健康状态监控",
+      plan_1_l3: "软硬件资产清单",
+      plan_1_cta: "免费试用",
+      plan_2_p: "7 €",
+      plan_2_per: "每台设备 / 月",
+      plan_2_l1: "包含基础版全部功能",
+      plan_2_l2: "自动补丁管理与更新",
+      plan_2_l3: "突发事件网络隔离",
+      plan_2_l4: "托管 BitLocker/FileVault 加密",
+      plan_3_t: "服务器版",
+      plan_3_p: "15 €",
+      plan_3_per: "每台服务器 / 月",
+      plan_3_l1: "适配 Linux 与 Windows Server",
+      plan_3_l2: "文件完整性审计",
+      plan_3_l3: "合规支持与日志留存",
+      plan_3_cta: "联系销售咨询",
+      quote_sec_title: "客户评价",
+      quote_text: "一名员工曾误点恶意附件并触发文件加密行为，NodalGuard 在一分钟内切断了该终端连接，有效保护了公司服务器。",
+      quote_who: "Javier G. — 技术总监，金融服务机构",
+      cta_title: "立即加固您的企业网络防线。",
+      cta_sec: "查看网络安全服务",
+      foot_desc: "面向企业的 IT 系统与支持服务。此为测试演示站点。",
+      foot_support: "托管支持",
+      foot_sec: "网络安全",
+      foot_dev: "定制开发",
+      foot_cloud: "上云迁移",
+      foot_company: "公司信息",
+      foot_jobs: "加入我们",
+      foot_copy: "© 2026 Nodal Sistemas — 演示站点",
+      foot_loc: "西班牙 · 马德里"
+    }
+  };
+
+  function applyLanguage(lang) {
+    const validLang = TRANSLATIONS[lang] ? lang : "es";
+    const dict = TRANSLATIONS[validLang];
+    const htmlLangMap = { es: "es", en: "en", zh: "zh-Hans" };
+
+    document.documentElement.lang = htmlLangMap[validLang];
+    document.title = dict.page_title;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) {
+        el.textContent = dict[key];
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      if (dict[key] !== undefined) {
+        el.setAttribute("aria-label", dict[key]);
+      }
+    });
+
+    const langDesktop = document.getElementById("langDesktop");
+    const langMobile = document.getElementById("langMobile");
+    if (langDesktop) langDesktop.value = validLang;
+    if (langMobile) langMobile.value = validLang;
+
+    localStorage.setItem("nodalLang", validLang);
+  }
+
   function toggleMenu(id){
     const item = document.getElementById(id);
-    const wasOpen = item.classList.contains('open');
-    document.querySelectorAll('.navitem.open').forEach(el => el.classList.remove('open'));
-    if(!wasOpen) item.classList.add('open');
+    const btn = item.querySelector("button");
+    const wasOpen = item.classList.contains("open");
+    document.querySelectorAll(".navitem.open").forEach(el => {
+      el.classList.remove("open");
+      const b = el.querySelector("button");
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+    if(!wasOpen){
+      item.classList.add("open");
+      if (btn) btn.setAttribute("aria-expanded", "true");
+    }
   }
-  document.addEventListener('click', (e) => {
-    if(!e.target.closest('.navitem')){
-      document.querySelectorAll('.navitem.open').forEach(el => el.classList.remove('open'));
+
+  document.addEventListener("click", (e) => {
+    if(!e.target.closest(".navitem")){
+      document.querySelectorAll(".navitem.open").forEach(el => {
+        el.classList.remove("open");
+        const b = el.querySelector("button");
+        if (b) b.setAttribute("aria-expanded", "false");
+      });
     }
   });
 
   // Menú móvil
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
+  const hamburger = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
 
   function closeMobileMenu(){
-    mobileMenu.classList.remove('open');
-    hamburger.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    mobileMenu.classList.remove("open");
+    hamburger.classList.remove("open");
+    hamburger.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
   }
 
-  hamburger.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
-    hamburger.classList.toggle('open', isOpen);
-    hamburger.setAttribute('aria-expanded', String(isOpen));
-    document.body.style.overflow = isOpen ? 'hidden' : '';
+  hamburger.addEventListener("click", () => {
+    const isOpen = mobileMenu.classList.toggle("open");
+    hamburger.classList.toggle("open", isOpen);
+    hamburger.setAttribute("aria-expanded", String(isOpen));
+    document.body.style.overflow = isOpen ? "hidden" : "";
   });
 
   function toggleMobile(id){
     const item = document.getElementById(id);
-    const wasOpen = item.classList.contains('open');
-    document.querySelectorAll('.mobile-navitem.open').forEach(el => el.classList.remove('open'));
-    if(!wasOpen) item.classList.add('open');
+    const btn = item.querySelector("button");
+    const wasOpen = item.classList.contains("open");
+    document.querySelectorAll(".mobile-navitem.open").forEach(el => {
+      el.classList.remove("open");
+      const b = el.querySelector("button");
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+    if(!wasOpen){
+      item.classList.add("open");
+      if (btn) btn.setAttribute("aria-expanded", "true");
+    }
   }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const savedLang = localStorage.getItem("nodalLang") || "es";
+    applyLanguage(savedLang);
+
+    const langDesktop = document.getElementById("langDesktop");
+    const langMobile = document.getElementById("langMobile");
+    if (langDesktop) langDesktop.addEventListener("change", (e) => applyLanguage(e.target.value));
+    if (langMobile) langMobile.addEventListener("change", (e) => applyLanguage(e.target.value));
+  });
 </script>
 
 </body>
