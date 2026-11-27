@@ -304,6 +304,69 @@
   .foot-grid a:hover{color:var(--signal);}
   .foot-bottom{border-top:1px solid var(--line); padding-top:22px; font-size:13px; color:var(--ink-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
 
+  /* AYUDA PARA CIEGOS (lectura en voz alta) */
+  #ayc-root{position:fixed; left:16px; bottom:16px; z-index:300;}
+  #ayc-toggle{
+    display:flex; align-items:center; gap:10px; min-height:48px; padding:10px 16px;
+    background:#14181C; color:#fff; border:2px solid #fff; border-radius:6px;
+    font:600 15px/1.2 'IBM Plex Sans','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+    cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.3);
+  }
+  #ayc-toggle[aria-pressed="true"]{background:#2B48B8;}
+  #ayc-toggle:focus-visible{outline:3px solid #FFD400; outline-offset:3px;}
+  #ayc-toggle .ayc-dot{width:10px; height:10px; border-radius:50%; background:#888;}
+  #ayc-toggle[aria-pressed="true"] .ayc-dot{background:#4ADE80;}
+  .ayc-overlay{position:absolute; inset:0; z-index:5; cursor:pointer; background:transparent;}
+  body.ayc-on .ayc-reading{outline:3px solid #FFD400 !important; outline-offset:3px; background-color:rgba(255,212,0,.15);}
+  body.ayc-on a, body.ayc-on button, body.ayc-on select{cursor:help;}
+
+  /* PANEL DE ACCESIBILIDAD VISUAL (texto, daltonismo, contraste) */
+  body > header, body > main, body > footer, body > .mobile-menu{zoom:var(--ayc-zoom,1);}
+
+  html.ayc-contrast{--paper:#FFFFFF; --panel:#FFFFFF; --ink:#000000; --ink-dim:#000000; --line:#000000; --signal:#0000B3; --signal-dim:#FFFFFF; --mint:#005A00;}
+  html.ayc-dark{--paper:#0B0D10; --panel:#161A1F; --ink:#F5F5F5; --ink-dim:#C9CED4; --line:rgba(255,255,255,0.30); --signal:#8FA8FF; --signal-dim:#1D2757; --mint:#4ADE80;}
+  html.ayc-contrast header, html.ayc-dark header{background:var(--paper);}
+  html.ayc-dark .btn-primary:hover, html.ayc-dark .btn-sub:hover, html.ayc-dark .sub-step-btn.active,
+  html.ayc-dark .cta-box .btn-primary:hover{color:#000;}
+  html.ayc-dark .logo svg [fill="#14181C"]{fill:#F5F5F5;}
+  html.ayc-dark .logo svg [stroke="#14181C"]{stroke:#F5F5F5;}
+  html.ayc-contrast .pcard, html.ayc-contrast .value-card, html.ayc-contrast .metric{border-width:2px;}
+
+  html.ayc-font body, html.ayc-font body *{font-family:Verdana, Tahoma, Arial, sans-serif !important;}
+  html.ayc-spacing body *{letter-spacing:0.06em !important; word-spacing:0.16em !important;}
+  html.ayc-lines body *{line-height:1.9 !important;}
+  html.ayc-links a{text-decoration:underline !important; text-underline-offset:3px;}
+  html.ayc-motion *, html.ayc-motion *::before, html.ayc-motion *::after{animation:none !important; transition:none !important; scroll-behavior:auto !important;}
+
+  #ayc-vis-root{position:fixed; right:16px; bottom:16px; z-index:300; display:flex; flex-direction:column; align-items:flex-end; gap:10px; font-family:'IBM Plex Sans','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;}
+  #ayc-vis-open{
+    display:flex; align-items:center; gap:8px; min-height:48px; padding:10px 16px;
+    background:#14181C; color:#fff; border:2px solid #fff; border-radius:6px;
+    font:600 15px/1.2 inherit; font-family:inherit; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.3);
+  }
+  #ayc-vis-open[aria-expanded="true"]{background:#2B48B8;}
+  #ayc-vis-open:focus-visible, #ayc-vis-panel button:focus-visible{outline:3px solid #FFD400; outline-offset:2px;}
+  #ayc-vis-panel{
+    display:none; width:min(340px, calc(100vw - 32px)); max-height:min(76vh, 640px); overflow-y:auto;
+    background:#fff; color:#14181C; border:2px solid #14181C; border-radius:8px; padding:16px;
+    box-shadow:0 14px 34px rgba(0,0,0,.35);
+  }
+  #ayc-vis-panel.open{display:block;}
+  #ayc-vis-panel h2{font-size:17px; margin:0 0 4px;}
+  #ayc-vis-panel h3{font-size:13px; margin:16px 0 8px; text-transform:uppercase; letter-spacing:.04em; color:#4D545B;}
+  #ayc-vis-panel .ayc-note{font-size:12.5px; color:#4D545B; margin:8px 0 0; line-height:1.45;}
+  #ayc-vis-panel .ayc-row{display:flex; gap:8px; align-items:center;}
+  #ayc-vis-panel .ayc-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  #ayc-vis-panel .ayc-btn{
+    background:#fff; color:#14181C; border:2px solid #14181C; border-radius:6px;
+    padding:9px 10px; font:500 14px/1.25 inherit; font-family:inherit; cursor:pointer; text-align:left; min-height:44px;
+  }
+  #ayc-vis-panel .ayc-btn[aria-pressed="true"]{background:#2B48B8; color:#fff; border-color:#2B48B8;}
+  #ayc-vis-panel .ayc-btn.wide{grid-column:1 / -1;}
+  #ayc-vis-panel .ayc-size{flex:1; text-align:center; font-weight:600; font-size:15px;}
+  #ayc-vis-panel .ayc-close{margin-left:auto; text-align:center; min-width:44px;}
+  #ayc-vis-panel .ayc-reset{background:#14181C; color:#fff; width:100%; text-align:center; margin-top:16px;}
+
   @media (max-width: 960px){
     .navlinks{display:none;}
     .navright .btn-ghost, .navright .lang-select{display:none;}
@@ -1308,6 +1371,555 @@
     if (langDesktop) langDesktop.addEventListener("change", (e) => applyLanguage(e.target.value));
     if (langMobile) langMobile.addEventListener("change", (e) => applyLanguage(e.target.value));
   });
+</script>
+
+<script>
+/* ============================================================
+   AYUDA PARA CIEGOS — lectura en voz alta
+   Un clic: lee lo que pulsas.
+   Dos clics seguidos: abre / activa el elemento.
+   Atajo para activar/desactivar: Alt + Shift + A
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var MSG = {
+    es: {
+      link: 'Enlace', button: 'Botón', select: 'Lista desplegable', heading: 'Título',
+      field: 'Campo de texto', video: 'Reproductor de vídeo',
+      hintOpen: 'Pulsa dos veces para abrir.',
+      hintAct: 'Pulsa dos veces para activar.',
+      hintVideo: 'Pulsa dos veces para usar los controles del vídeo.',
+      activated: 'Activado', videoOn: 'Controles del vídeo activados.',
+      on: 'Ayuda para ciegos activada. Pulsa una vez para escuchar, dos veces seguidas para abrir.',
+      off: 'Ayuda para ciegos desactivada.',
+      btnOn: 'Ayuda para ciegos: activada', btnOff: 'Ayuda para ciegos: desactivada',
+      btnLabel: 'Ayuda para ciegos. Activar o desactivar la lectura en voz alta.',
+      selected: 'seleccionado', empty: 'Sin texto'
+    },
+    en: {
+      link: 'Link', button: 'Button', select: 'Drop-down list', heading: 'Heading',
+      field: 'Text field', video: 'Video player',
+      hintOpen: 'Double-click to open.',
+      hintAct: 'Double-click to activate.',
+      hintVideo: 'Double-click to use the video controls.',
+      activated: 'Activated', videoOn: 'Video controls enabled.',
+      on: 'Screen reading help on. Click once to listen, click twice in a row to open.',
+      off: 'Screen reading help off.',
+      btnOn: 'Screen reading help: on', btnOff: 'Screen reading help: off',
+      btnLabel: 'Screen reading help. Turn read-aloud on or off.',
+      selected: 'selected', empty: 'No text'
+    },
+    zh: {
+      link: '链接', button: '按钮', select: '下拉列表', heading: '标题',
+      field: '文本框', video: '视频播放器',
+      hintOpen: '连按两次以打开。',
+      hintAct: '连按两次以启用。',
+      hintVideo: '连按两次以使用视频控件。',
+      activated: '已启用', videoOn: '视频控件已启用。',
+      on: '朗读辅助已开启。单击收听，连续单击两次打开。',
+      off: '朗读辅助已关闭。',
+      btnOn: '朗读辅助：已开启', btnOff: '朗读辅助：已关闭',
+      btnLabel: '朗读辅助。开启或关闭语音朗读。',
+      selected: '已选择', empty: '无文字'
+    }
+  };
+  var VOICE_LANG = { es: 'es-ES', en: 'en-US', zh: 'zh-CN' };
+
+  var INTERACTIVE = 'a[href], button, select, input, textarea, summary, [role="button"], .ayc-overlay';
+  var BLOCKS = 'h1, h2, h3, h4, p, li, .metric, .quote, .value-card, .dash-log > div, .strip-item, ' +
+               '.dash-title, .dash-status, .live-caption-box, .eyebrow-plain, .who, .foot-bottom span, .transcript-line';
+  var DOUBLE_MS = 800;
+
+  var active = false;
+  var last = { el: null, t: 0 };
+  var keyboardNav = false;
+  var reading = null;
+  var synth = window.speechSynthesis;
+
+  function L() {
+    var l = (document.documentElement.lang || 'es').toLowerCase();
+    return l.indexOf('zh') === 0 ? 'zh' : l.indexOf('en') === 0 ? 'en' : 'es';
+  }
+  function M() { return MSG[L()]; }
+  function clean(s) { return (s || '').replace(/\s+/g, ' ').trim(); }
+
+  /* ---------- Voz ---------- */
+  function pickVoice(lang) {
+    if (!synth) return null;
+    var voices = synth.getVoices() || [];
+    var base = lang.split('-')[0];
+    for (var i = 0; i < voices.length; i++) if (voices[i].lang === lang) return voices[i];
+    for (var j = 0; j < voices.length; j++) if (voices[j].lang.indexOf(base) === 0) return voices[j];
+    return null;
+  }
+  function speak(text) {
+    if (!synth || !text) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    var lang = VOICE_LANG[L()];
+    u.lang = lang;
+    u.rate = 0.95;
+    var v = pickVoice(lang);
+    if (v) u.voice = v;
+    synth.speak(u);
+  }
+  if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = function () {};
+
+  /* ---------- Etiquetas ---------- */
+  function labelOf(el) {
+    var aria = el.getAttribute('aria-label');
+    if (aria) return clean(aria);
+    if (el.tagName === 'SELECT') {
+      var opt = el.options[el.selectedIndex];
+      return opt ? clean(opt.text) : '';
+    }
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      return clean(el.getAttribute('placeholder') || el.name || '');
+    }
+    return clean(el.innerText || el.textContent);
+  }
+  function describeInteractive(el) {
+    var m = M();
+    if (el.classList.contains('ayc-overlay')) return m.video + '. ' + m.hintVideo;
+    var label = labelOf(el) || m.empty;
+    if (el.tagName === 'A') return m.link + ': ' + label + '. ' + m.hintOpen;
+    if (el.tagName === 'SELECT') {
+      var name = clean(el.getAttribute('aria-label') || '');
+      return m.select + (name ? ' ' + name : '') + ': ' + label + ' ' + m.selected + '. ' + m.hintAct;
+    }
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return m.field + ': ' + label;
+    return m.button + ': ' + label + '. ' + m.hintAct;
+  }
+  function describeBlock(target) {
+    var m = M();
+    var el = target.closest(BLOCKS);
+    var text;
+    if (el) {
+      text = clean(el.innerText || el.textContent);
+      if (/^H[1-4]$/.test(el.tagName)) text = m.heading + ': ' + text;
+    } else {
+      var svgLabel = target.closest('[aria-label]');
+      text = svgLabel ? clean(svgLabel.getAttribute('aria-label')) : clean(target.innerText || target.textContent);
+      if (text.length > 300) text = text.slice(0, 300);
+      el = target;
+    }
+    return { el: el, text: text };
+  }
+
+  function mark(el) {
+    if (reading) reading.classList.remove('ayc-reading');
+    reading = el;
+    if (el && el.classList) el.classList.add('ayc-reading');
+  }
+
+  /* ---------- Eventos ---------- */
+  function inRoot(t) { return t.closest && t.closest('#ayc-root'); }
+
+  function onMouseDown(e) {
+    if (!active || inRoot(e.target)) return;
+    keyboardNav = false;
+    var sel = e.target.closest && e.target.closest('select');
+    if (sel) {
+      var second = last.el === sel && Date.now() - last.t < DOUBLE_MS;
+      if (!second) e.preventDefault();   // evita abrir la lista en el primer clic
+    }
+  }
+
+  function onClick(e) {
+    if (!active || inRoot(e.target)) return;
+    var el = e.target.closest(INTERACTIVE);
+
+    if (el) {
+      if (e.detail === 0) return; // activación con teclado (Enter/Espacio): pasa directo
+      var now = Date.now();
+      var isSecond = last.el === el && now - last.t < DOUBLE_MS;
+
+      if (isSecond) {
+        last = { el: null, t: 0 };
+        if (el.classList.contains('ayc-overlay')) {
+          e.preventDefault(); e.stopPropagation();
+          el.style.display = 'none';
+          speak(M().videoOn);
+          return;
+        }
+        speak(M().activated + ': ' + labelOf(el));
+        return; // el clic continúa con su acción normal
+      }
+
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      last = { el: el, t: now };
+      mark(el);
+      speak(describeInteractive(el));
+      return;
+    }
+
+    last = { el: null, t: 0 };
+    restoreOverlays(e.target);
+    var info = describeBlock(e.target);
+    mark(info.el);
+    speak(info.text);
+  }
+
+  function onChange(e) {
+    if (!active || inRoot(e.target)) return;
+    if (e.target.tagName === 'SELECT') {
+      setTimeout(function () { speak(M().selected + ': ' + labelOf(e.target)); }, 150);
+    }
+  }
+
+  function onKeyDown(e) {
+    if (e.key === 'Tab') keyboardNav = true;
+    if (e.altKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+      e.preventDefault();
+      setActive(!active, true);
+    }
+  }
+
+  function onFocusIn(e) {
+    if (!active || !keyboardNav || inRoot(e.target)) return;
+    var el = e.target.closest && e.target.closest(INTERACTIVE);
+    if (el) { mark(el); speak(describeInteractive(el)); }
+  }
+
+  /* ---------- Capa para el vídeo (el iframe de YouTube no permite capturar clics) ---------- */
+  function addOverlays() {
+    document.querySelectorAll('.video-container').forEach(function (box) {
+      if (box.querySelector('.ayc-overlay')) return;
+      var o = document.createElement('div');
+      o.className = 'ayc-overlay';
+      o.setAttribute('role', 'button');
+      o.setAttribute('aria-label', MSG[L()].video);
+      box.appendChild(o);
+    });
+  }
+  function removeOverlays() {
+    document.querySelectorAll('.ayc-overlay').forEach(function (o) { o.remove(); });
+  }
+  function restoreOverlays(target) {
+    document.querySelectorAll('.ayc-overlay').forEach(function (o) {
+      if (o.style.display === 'none' && !(target.closest && target.closest('.video-container'))) {
+        o.style.display = '';
+      }
+    });
+  }
+
+  /* ---------- Botón de activación ---------- */
+  var root, toggleBtn;
+  function buildUI() {
+    root = document.createElement('div');
+    root.id = 'ayc-root';
+    toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.id = 'ayc-toggle';
+    toggleBtn.innerHTML = '<span class="ayc-dot" aria-hidden="true"></span><span class="ayc-text"></span>';
+    toggleBtn.addEventListener('click', function () { setActive(!active, true); });
+    root.appendChild(toggleBtn);
+    document.body.insertBefore(root, document.body.firstChild);
+  }
+
+  function refreshButton() {
+    var m = M();
+    toggleBtn.setAttribute('aria-pressed', String(active));
+    toggleBtn.setAttribute('aria-label', m.btnLabel + ' ' + (active ? m.btnOn : m.btnOff));
+    toggleBtn.querySelector('.ayc-text').textContent = active ? m.btnOn : m.btnOff;
+  }
+
+  function setActive(on, announce) {
+    active = on;
+    document.body.classList.toggle('ayc-on', on);
+    last = { el: null, t: 0 };
+    mark(null);
+    if (on) addOverlays(); else removeOverlays();
+    try { localStorage.setItem('nodalA11yVoice', on ? '1' : '0'); } catch (err) {}
+    refreshButton();
+    if (announce) speak(on ? M().on : M().off);
+  }
+
+  /* ---------- Inicio ---------- */
+  function init() {
+    buildUI();
+    document.addEventListener('mousedown', onMouseDown, true);
+    document.addEventListener('click', onClick, true);
+    document.addEventListener('change', onChange, true);
+    document.addEventListener('keydown', onKeyDown, true);
+    document.addEventListener('focusin', onFocusIn, true);
+
+    new MutationObserver(function () {
+      refreshButton();
+      document.querySelectorAll('.ayc-overlay').forEach(function (o) {
+        o.setAttribute('aria-label', M().video);
+      });
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+    var saved = null;
+    try { saved = localStorage.getItem('nodalA11yVoice'); } catch (err) {}
+    setActive(saved === '1', false);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+<script>
+/* ============================================================
+   PANEL DE ACCESIBILIDAD VISUAL
+   Tamaño de texto, daltonismo (protanopia, deuteranopia, tritanopia),
+   escala de grises, alto contraste, modo oscuro, fuente legible,
+   espaciado, subrayado de enlaces y reducción de animaciones.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var KEY = 'nodalA11yVis';
+  var ZOOMS = [1, 1.15, 1.3, 1.5];
+  var DEF = { zoom: 0, color: 'none', font: false, spacing: false, lines: false, links: false, motion: false };
+
+  var T = {
+    es: {
+      open: 'Accesibilidad', openLabel: 'Abrir opciones de accesibilidad', title: 'Accesibilidad', close: 'Cerrar',
+      text: 'Tamaño del texto', smaller: 'Reducir texto', bigger: 'Aumentar texto',
+      color: 'Color y contraste',
+      none: 'Colores normales', prot: 'Protanopia (rojo)', deut: 'Deuteranopia (verde)', trit: 'Tritanopia (azul)',
+      gray: 'Escala de grises', contrast: 'Alto contraste', dark: 'Modo oscuro',
+      reading: 'Lectura',
+      font: 'Fuente legible', spacing: 'Más espacio entre letras', lines: 'Más espacio entre líneas',
+      links: 'Subrayar enlaces', motion: 'Reducir animaciones',
+      reset: 'Restablecer todo', on: 'activado', off: 'desactivado', selected: 'seleccionado',
+      note: 'Los modos de daltonismo ajustan los colores para que se distingan mejor.'
+    },
+    en: {
+      open: 'Accessibility', openLabel: 'Open accessibility options', title: 'Accessibility', close: 'Close',
+      text: 'Text size', smaller: 'Decrease text', bigger: 'Increase text',
+      color: 'Color and contrast',
+      none: 'Normal colors', prot: 'Protanopia (red)', deut: 'Deuteranopia (green)', trit: 'Tritanopia (blue)',
+      gray: 'Grayscale', contrast: 'High contrast', dark: 'Dark mode',
+      reading: 'Reading',
+      font: 'Readable font', spacing: 'More letter spacing', lines: 'More line spacing',
+      links: 'Underline links', motion: 'Reduce motion',
+      reset: 'Reset all', on: 'on', off: 'off', selected: 'selected',
+      note: 'Color-blindness modes adjust colors so they are easier to tell apart.'
+    },
+    zh: {
+      open: '无障碍', openLabel: '打开无障碍选项', title: '无障碍', close: '关闭',
+      text: '文字大小', smaller: '缩小文字', bigger: '放大文字',
+      color: '颜色与对比度',
+      none: '正常颜色', prot: '红色盲（Protanopia）', deut: '绿色盲（Deuteranopia）', trit: '蓝色盲（Tritanopia）',
+      gray: '灰度', contrast: '高对比度', dark: '深色模式',
+      reading: '阅读',
+      font: '易读字体', spacing: '增大字间距', lines: '增大行距',
+      links: '链接加下划线', motion: '减少动画',
+      reset: '全部重置', on: '已开启', off: '已关闭', selected: '已选择',
+      note: '色盲模式会调整颜色，使其更容易区分。'
+    }
+  };
+
+  var s = load();
+  var panel, openBtn, root;
+
+  function lang() {
+    var l = (document.documentElement.lang || 'es').toLowerCase();
+    return l.indexOf('zh') === 0 ? 'zh' : l.indexOf('en') === 0 ? 'en' : 'es';
+  }
+  function t(k) { return T[lang()][k]; }
+
+  function load() {
+    var o = {};
+    try { o = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    var r = {};
+    for (var k in DEF) r[k] = (o[k] === undefined ? DEF[k] : o[k]);
+    if (r.zoom < 0 || r.zoom >= ZOOMS.length) r.zoom = 0;
+    return r;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+
+  /* ---------- Filtros SVG para daltonismo (corrección de color) ---------- */
+  function mul(A, B) {
+    var R = [[0,0,0],[0,0,0],[0,0,0]];
+    for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) for (var k = 0; k < 3; k++) R[i][j] += A[i][k] * B[k][j];
+    return R;
+  }
+  function correction(S, M) {
+    var E = [[1 - S[0][0], -S[0][1], -S[0][2]], [-S[1][0], 1 - S[1][1], -S[1][2]], [-S[2][0], -S[2][1], 1 - S[2][2]]];
+    var ME = mul(M, E);
+    var C = [];
+    for (var i = 0; i < 3; i++) { C.push([]); for (var j = 0; j < 3; j++) C[i].push((i === j ? 1 : 0) + ME[i][j]); }
+    return C;
+  }
+  function matrixString(C) {
+    var out = [];
+    for (var i = 0; i < 3; i++) out.push(C[i][0].toFixed(4), C[i][1].toFixed(4), C[i][2].toFixed(4), '0', '0');
+    out.push('0', '0', '0', '1', '0');
+    return out.join(' ');
+  }
+  function buildFilters() {
+    var SIM = {
+      prot: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+      deut: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
+      trit: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]]
+    };
+    var SHIFT_RG = [[0, 0, 0], [0.7, 1, 0], [0.7, 0, 1]];
+    var SHIFT_B = [[0, 0, 0.7], [0, 0, 0.7], [0, 0, 0]];
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.style.position = 'absolute';
+    ['prot', 'deut', 'trit'].forEach(function (id) {
+      var f = document.createElementNS(NS, 'filter');
+      f.setAttribute('id', 'ayc-' + id);
+      f.setAttribute('color-interpolation-filters', 'sRGB');
+      var m = document.createElementNS(NS, 'feColorMatrix');
+      m.setAttribute('type', 'matrix');
+      m.setAttribute('values', matrixString(correction(SIM[id], id === 'trit' ? SHIFT_B : SHIFT_RG)));
+      f.appendChild(m);
+      svg.appendChild(f);
+    });
+    document.body.insertBefore(svg, document.body.firstChild);
+  }
+
+  /* ---------- Aplicar ajustes ---------- */
+  var FILTERS = { prot: 'url(#ayc-prot)', deut: 'url(#ayc-deut)', trit: 'url(#ayc-trit)', gray: 'grayscale(1)' };
+
+  function apply() {
+    var h = document.documentElement;
+    h.style.setProperty('--ayc-zoom', String(ZOOMS[s.zoom]));
+    h.classList.toggle('ayc-contrast', s.color === 'contrast');
+    h.classList.toggle('ayc-dark', s.color === 'dark');
+    h.classList.toggle('ayc-font', !!s.font);
+    h.classList.toggle('ayc-spacing', !!s.spacing);
+    h.classList.toggle('ayc-lines', !!s.lines);
+    h.classList.toggle('ayc-links', !!s.links);
+    h.classList.toggle('ayc-motion', !!s.motion);
+    h.style.filter = FILTERS[s.color] || '';
+    save();
+    refresh();
+  }
+
+  /* ---------- Interfaz ---------- */
+  var COLORS = ['none', 'prot', 'deut', 'trit', 'gray', 'contrast', 'dark'];
+  var TOGGLES = ['font', 'spacing', 'lines', 'links', 'motion'];
+
+  function el(tag, cls, attrs) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    for (var k in (attrs || {})) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function button(key, act, cls) {
+    var b = el('button', 'ayc-btn' + (cls ? ' ' + cls : ''), { type: 'button', 'data-k': key, 'data-act': act });
+    return b;
+  }
+  function heading(key) { var h = el('h3'); h.setAttribute('data-k', key); return h; }
+
+  function build() {
+    root = el('div', '', { id: 'ayc-vis-root' });
+
+    panel = el('div', '', { id: 'ayc-vis-panel', role: 'dialog' });
+    var top = el('div', 'ayc-row');
+    var h2 = el('h2'); h2.setAttribute('data-k', 'title');
+    var close = button('close', 'close', 'ayc-close'); close.textContent = '✕';
+    top.appendChild(h2); top.appendChild(close);
+    panel.appendChild(top);
+
+    panel.appendChild(heading('text'));
+    var row = el('div', 'ayc-row');
+    var minus = button('smaller', 'smaller'); minus.textContent = 'A−'; minus.style.textAlign = 'center';
+    var size = el('span', 'ayc-size', { id: 'ayc-size', 'aria-live': 'polite' });
+    var plus = button('bigger', 'bigger'); plus.textContent = 'A+'; plus.style.textAlign = 'center';
+    row.appendChild(minus); row.appendChild(size); row.appendChild(plus);
+    panel.appendChild(row);
+
+    panel.appendChild(heading('color'));
+    var grid = el('div', 'ayc-grid');
+    COLORS.forEach(function (c) {
+      var b = button(c, 'color:' + c, c === 'none' ? 'wide' : '');
+      grid.appendChild(b);
+    });
+    panel.appendChild(grid);
+    var note = el('p', 'ayc-note'); note.setAttribute('data-k', 'note');
+    panel.appendChild(note);
+
+    panel.appendChild(heading('reading'));
+    var g2 = el('div', 'ayc-grid');
+    TOGGLES.forEach(function (k) { g2.appendChild(button(k, 'toggle:' + k)); });
+    panel.appendChild(g2);
+
+    var reset = button('reset', 'reset', 'ayc-reset');
+    panel.appendChild(reset);
+
+    openBtn = el('button', '', { type: 'button', id: 'ayc-vis-open', 'aria-expanded': 'false', 'aria-controls': 'ayc-vis-panel' });
+    openBtn.innerHTML = '<span aria-hidden="true">Aa</span><span data-k="open"></span>';
+
+    root.appendChild(panel);
+    root.appendChild(openBtn);
+    document.body.appendChild(root);
+
+    openBtn.addEventListener('click', function () { setOpen(!panel.classList.contains('open')); });
+    panel.addEventListener('click', onPanelClick);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('open')) { setOpen(false); openBtn.focus(); }
+    });
+  }
+
+  function setOpen(on) {
+    panel.classList.toggle('open', on);
+    openBtn.setAttribute('aria-expanded', String(on));
+    if (on) { var first = panel.querySelector('.ayc-btn'); if (first) first.focus(); }
+  }
+
+  function onPanelClick(e) {
+    var b = e.target.closest('[data-act]');
+    if (!b) return;
+    var act = b.getAttribute('data-act');
+    if (act === 'close') { setOpen(false); openBtn.focus(); return; }
+    if (act === 'smaller') s.zoom = Math.max(0, s.zoom - 1);
+    else if (act === 'bigger') s.zoom = Math.min(ZOOMS.length - 1, s.zoom + 1);
+    else if (act === 'reset') s = JSON.parse(JSON.stringify(DEF));
+    else if (act.indexOf('color:') === 0) s.color = act.split(':')[1];
+    else if (act.indexOf('toggle:') === 0) { var k = act.split(':')[1]; s[k] = !s[k]; }
+    apply();
+  }
+
+  function refresh() {
+    if (!panel) return;
+    var d = T[lang()];
+    root.querySelectorAll('[data-k]').forEach(function (n) {
+      var k = n.getAttribute('data-k');
+      if (k === 'close') { n.setAttribute('aria-label', d.close); return; }
+      if (k === 'smaller' || k === 'bigger') { n.setAttribute('aria-label', d[k]); return; }
+      if (d[k] !== undefined) n.textContent = d[k];
+    });
+    panel.setAttribute('aria-label', d.title);
+    openBtn.setAttribute('aria-label', d.openLabel);
+
+    var pct = Math.round(ZOOMS[s.zoom] * 100) + '%';
+    document.getElementById('ayc-size').textContent = pct;
+
+    panel.querySelectorAll('[data-act^="color:"]').forEach(function (b) {
+      var c = b.getAttribute('data-act').split(':')[1];
+      var on = s.color === c;
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', d[c] + (on ? ': ' + d.selected : ''));
+    });
+    panel.querySelectorAll('[data-act^="toggle:"]').forEach(function (b) {
+      var k = b.getAttribute('data-act').split(':')[1];
+      b.setAttribute('aria-pressed', String(!!s[k]));
+      b.setAttribute('aria-label', d[k] + ': ' + (s[k] ? d.on : d.off));
+    });
+  }
+
+  function init() {
+    buildFilters();
+    build();
+    apply();
+    new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
 </script>
 </body>
 </html>
